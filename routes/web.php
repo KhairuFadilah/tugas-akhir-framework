@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PakanController;
 use App\Http\Controllers\FrozenController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,3 +33,6 @@ Route::prefix('admin')->group(function () {
     Route::resource('pakan', PakanController::class);
     Route::resource('frozen', FrozenController::class);
 });
+
+Route::get('/order', [OrderController::class, 'create'])->name('order.create');
+Route::post('/order', [OrderController::class, 'store'])->name('order.store');
